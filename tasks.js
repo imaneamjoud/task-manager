@@ -31,5 +31,11 @@ return tasks;
 }
 // Rend les fonctions disponibles pour les tests (Node.js)
 if (typeof module !== "undefined") {
-module.exports = { defaultTasks, addTask, toggleTask, removeTask };
+module.exports = { defaultTasks, addTask, toggleTask, removeTask, countRemaining };
+}
+// Compte les tâches qui restent à faire.
+function countRemaining(tasks) {
+return tasks.filter(function (task) {
+return !task.done;
+}).length;
 }

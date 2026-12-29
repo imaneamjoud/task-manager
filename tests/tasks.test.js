@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { defaultTasks, addTask, toggleTask, removeTask } =
+const { defaultTasks, addTask, toggleTask, removeTask, countRemaining } =
 require("../tasks.js");
 test("addTask ajoute la tâche à la fin de la liste", function () {
 // Étant donné une liste de départ
@@ -44,4 +44,8 @@ test("addTask supprime les espaces inutiles autour du titre", function () {
   const tasks = defaultTasks();
   addTask(tasks, "   Réviser la CI   ");
   assert.strictEqual(tasks[4].title, "Réviser la CI");
+});
+test("countRemaining compte les tâches à faire", function () {
+const tasks = defaultTasks();
+assert.strictEqual(countRemaining(tasks), 3);
 });
