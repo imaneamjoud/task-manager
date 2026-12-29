@@ -36,6 +36,6 @@ module.exports = { defaultTasks, addTask, toggleTask, removeTask, countRemaining
 // Compte les tâches qui restent à faire.
 function countRemaining(tasks) {
 return tasks.filter(function (task) {
-return task.done;
+return !task.done;
 }).length;
 }
